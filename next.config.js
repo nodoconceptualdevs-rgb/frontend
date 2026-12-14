@@ -10,7 +10,7 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'backend-production-2ce7.up.railway.app',
+        hostname: 'backend-190m.onrender.com',
       },
       {
         protocol: 'http',
@@ -22,7 +22,7 @@ const nextConfig = {
       },
     ],
     // Dominios permitidos (enfoque antiguo pero más simple)
-    domains: ['localhost', '127.0.0.1', 'res.cloudinary.com', 'backend-production-2ce7.up.railway.app'],
+    domains: ['localhost', '127.0.0.1', 'res.cloudinary.com', 'backend-190m.onrender.com'],
     // Desactivar optimización de imágenes para desarrollo
     unoptimized: process.env.NODE_ENV === 'development',
   },

@@ -2,13 +2,7 @@ import axios from "axios";
 
 import Cookies from "js-cookie";
 
-// Determinar la URL base para la API
-
-// Usar variable de entorno o fallback a localhost para desarrollo
-
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://backend-production-2ce7.up.railway.app/api";
+import { API_URL } from "./backend";
 
 // Crear instancia de axios con configuración mejorada para producción
 

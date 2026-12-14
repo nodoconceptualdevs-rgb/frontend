@@ -1,7 +1,6 @@
 import api from "@/lib/api";
 
-const STRAPI_BASE = (process.env.NEXT_PUBLIC_API_URL || "https://backend-production-2ce7.up.railway.app/api").replace(/\/api$/, "");
-const toAbsoluteUrl = (url: string) => (url?.startsWith("http") ? url : `${STRAPI_BASE}${url}`);
+import { getStrapiMediaUrl } from "@/lib/strapi";
 import {
   Obra,
   ObraFormValues,
@@ -336,7 +335,7 @@ function mapStrapiReporte(r: any, obraId: number): ReporteDiario {
     creadoEn: r.createdAt || r.fecha,
     valuacionId: r.valuacionId ?? undefined,
     loteId: r.loteId ?? undefined,
-    imagenes: (r.imagenes || []).map((img: any) => ({ ...img, url: toAbsoluteUrl(img.url) })),
+    imagenes: (r.imagenes || []).map((img: any) => ({ ...img, url: getStrapiMediaUrl(img.url, "") })),
   };
 }
 

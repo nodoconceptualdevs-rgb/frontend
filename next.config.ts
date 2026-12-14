@@ -8,7 +8,7 @@ const nextConfig = {
       "127.0.0.1",
       "res.cloudinary.com",
       "upcdn.io",
-      "backend-production-2ce7.up.railway.app",
+      "backend-190m.onrender.com",
     ],
     remotePatterns: [
       {
@@ -28,7 +28,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "backend-production-2ce7.up.railway.app",
+        hostname: "backend-190m.onrender.com",
         pathname: "/**",
       },
       {

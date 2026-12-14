@@ -1,4 +1,5 @@
 "use client";
+import { getStrapiMediaUrl } from "@/lib/strapi";
 
 import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -239,7 +240,7 @@ export default function CourseViewPage() {
           {course?.cover && (
             <Card style={{ marginBottom: '24px', padding: 0 }} bodyStyle={{ padding: 0 }}>
               <img 
-                src={`https://backend-production-2ce7.up.railway.app${course.cover.url || course.cover}`}
+                src={getStrapiMediaUrl(course.cover.url || course.cover)}
                 alt={course.title}
                 style={{ width: '100%', maxHeight: '400px', objectFit: 'cover', borderRadius: '8px' }}
               />

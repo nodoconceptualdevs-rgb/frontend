@@ -50,6 +50,8 @@ import {
 import AdminHeader from "@/components/admin/AdminHeader";
 import { Avatar, Empty, Spin } from "antd";
 import { UserOutlined, SendOutlined } from "@ant-design/icons";
+import { getStrapiMediaUrl } from "@/lib/strapi";
+import { API_URL } from "@/lib/backend";
 import api from "@/lib/api";
 
 const { TextArea } = Input;
@@ -191,7 +193,7 @@ export default function EditarCursoPage() {
             uid: '-1',
             name: 'Portada actual',
             status: 'done',
-            url: `https://backend-production-2ce7.up.railway.app${coverUrl}`,
+            url: getStrapiMediaUrl(coverUrl),
           },
         ]);
       }
@@ -244,7 +246,7 @@ export default function EditarCursoPage() {
 
   const uploadProps: UploadProps = {
     name: 'file',
-    action: `https://backend-production-2ce7.up.railway.app/api/upload`,
+    action: API_URL + "/upload",
     headers: {
       authorization: `Bearer ${typeof window !== 'undefined' ? localStorage.getItem('token') : ''}`,
     },

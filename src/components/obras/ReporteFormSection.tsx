@@ -1,3 +1,4 @@
+import { getStrapiMediaUrl } from "@/lib/strapi";
 import React, { useState } from "react";
 import {
   Input,
@@ -855,8 +856,7 @@ export default function ReporteFormSection({
               ))}
               {/* Fotos de biblioteca */}
               {imagenesFromLibrary.map((file) => {
-                const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "https://backend-production-2ce7.up.railway.app";
-                const imgUrl = file.url.startsWith("http") ? file.url : `${baseUrl}${file.url}`;
+                const imgUrl = getStrapiMediaUrl(file.url, "");
                 return (
                   <div key={`lib-${file.id}`} className="relative group">
                     <img
